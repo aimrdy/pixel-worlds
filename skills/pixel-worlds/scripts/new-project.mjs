@@ -1,5 +1,5 @@
-// A new project with the engine, the menu, the tools, the desktop shell and the example world:
-//   node new-project.mjs <new or empty folder> ["<Name>"] [--port=5199] [--empty]     --empty leaves out the example
+// A new project with the engine, the menu, the tools, the desktop shell and the two example worlds:
+//   node new-project.mjs <new or empty folder> ["<Name>"] [--port=5199] [--empty]     --empty leaves out the examples
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SKILL } from './common.mjs';
@@ -10,7 +10,7 @@ if (/["\\<>&]/.test(name) || !/^[a-z]/.test(slug)) { console.error('The name has
 cpSync(join(SKILL, 'assets/starter'), to, { recursive: true });
 for (const d of ['src/worlds', 'public/covers', 'notes']) mkdirSync(join(to, d), { recursive: true });
 cpSync(join(SKILL, 'assets/worlds-index.js'), join(to, 'src/worlds/index.js')); cpSync(join(SKILL, 'assets/notes'), join(to, 'notes'), { recursive: true });
-if (!args.includes('--empty')) { cpSync(join(SKILL, 'assets/example/lighthouse'), join(to, 'src/worlds/lighthouse'), { recursive: true }); cpSync(join(SKILL, 'assets/example/covers'), join(to, 'public/covers'), { recursive: true }); }
+if (!args.includes('--empty')) { for (const w of ['lighthouse', 'garden']) cpSync(join(SKILL, 'assets/example', w), join(to, 'src/worlds', w), { recursive: true }); cpSync(join(SKILL, 'assets/example/covers'), join(to, 'public/covers'), { recursive: true }); }
 writeFileSync(join(to, '.gitignore'), 'node_modules/\ndist/\nshots/\nsrc-tauri/target/\nsrc-tauri/gen/\n');
 for (const f of ['package.json', 'index.html', 'vite.config.js', 'src/main.js', 'tools/install.mjs', 'src-tauri/tauri.conf.json', 'src-tauri/Cargo.toml', 'src-tauri/Cargo.lock', 'src-tauri/src/main.rs']) {
   const p = join(to, f); let t = readFileSync(p, 'utf8').replaceAll('app.pixelgarden.desktop', `app.${slug.replaceAll('-', '')}.desktop`).replaceAll('pixel-garden', slug).replaceAll('Pixel Garden', name);

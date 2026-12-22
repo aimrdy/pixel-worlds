@@ -6,7 +6,8 @@ Read before designing, update after every round of feedback: the wish, in their 
 
 | World | Idea | Ground | Tallest thing | Sides |
 |---|---|---|---|---|
-| lighthouse (the example) | a whale comes up in a small bay | sand and a cliff round a round bay | striped lighthouse at the back left | crystals and ribs of a ship, treasure, mushrooms, a pearl |
+| garden (pixel art example) | a cottage garden in the evening sun | grass round a pond | big oak at the back right, house at the back left | a burrow, a waterfall, a geode, a mine |
+| lighthouse (drawn example) | a whale comes up in a small bay | sand and a cliff round a round bay | striped lighthouse at the back left | crystals and ribs of a ship, treasure, mushrooms, a pearl |
 
 ## Liked
 

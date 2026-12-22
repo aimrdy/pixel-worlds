@@ -27,7 +27,7 @@ The camera's default view looks at the corner between side 0 (+z) and side 1 (+x
 5. Small things, plants, particles, creatures.
 6. Lamps, at most 6: one in the hero, one for each cave that needs light.
 
-The example world `lighthouse` (in the project, or in `<skill>/assets/example/`) shows all of it at a small scale: water, a figure made of moving parts, lamps, sparks and the event. A finished world usually has three to five times as much in it.
+The example world `lighthouse` (in the project, or in `<skill>/assets/example/`) shows all of it at a small scale: water, a figure made of moving parts, lamps, sparks and the event. For the pixel look, read `garden`: buildings, trees, grass, water, critters. A finished drawn world usually has three to five times as much in it.
 
 ## 4. Look
 `node tools/shots.mjs --world=<id> front right back left` and then every view named in `meta.js`. Ask of each picture:

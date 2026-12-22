@@ -1,7 +1,7 @@
 {
   "name": "pixel-worlds",
   "description": "Build small floating 3D worlds for the browser with Claude: an isometric cube with a living scene on top, cel-shaded or pixel art, made with WebGPU and Three.js.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "aimrdy",
     "url": "https://github.com/aimrdy"
