@@ -2,9 +2,11 @@
 import { chromium } from 'playwright-core';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 export const URL = `http://localhost:${readFileSync('package.json', 'utf8').match(/--port (\d+)/)[1]}/`; // the port is written in package.json only
+// Linux needs to be told to draw through Vulkan; without this every picture is empty on a machine with no graphics card.
+const LINUX = process.platform === 'linux' ? ['--use-angle=vulkan', '--use-vulkan=native'] : [];
 export async function launch(extra = []) {
   for (const channel of ['chrome', 'msedge']) {
-    try { return await chromium.launch({ channel, args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist', ...extra] }); } catch (e) { if (channel === 'msedge') throw e; }
+    try { return await chromium.launch({ channel, args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist', ...LINUX, ...extra] }); } catch (e) { if (channel === 'msedge') throw e; }
   }
 }
 export const first = () => readdirSync('src/worlds').find((d) => existsSync(`src/worlds/${d}/meta.js`)); // the world a tool takes when none is named
