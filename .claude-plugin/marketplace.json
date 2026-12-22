@@ -1,0 +1,14 @@
+{
+  "name": "aimrdy",
+  "owner": {
+    "name": "aimrdy"
+  },
+  "description": "Skills by aimrdy",
+  "plugins": [
+    {
+      "name": "pixel-worlds",
+      "source": "./",
+      "description": "Build small floating 3D worlds for the browser with Claude: an isometric cube with a living scene on top, cel-shaded or pixel art, made with WebGPU and Three.js."
+    }
+  ]
+}
